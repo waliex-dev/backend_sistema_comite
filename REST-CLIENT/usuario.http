@@ -1,0 +1,49 @@
+### POST Actualización de Usuario
+POST  http://localhost:3000/api-comite-x/plataforma_interna/usuario HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc2MTMzNCwiZXhwIjoxNzU0Nzc1NzM0fQ.LAEQGxeh-sUmNpV06dhyfrki14zRo3jZSudXg-M5fkA
+
+{
+  "nombre": "cayo",
+  "apellido": "GIza",
+  "email": "cayo@gmail.cl",
+  "celular": "+5698787788",
+  "rut": "19.298.117-1",  
+  "password": "123456",
+  "estado": 1,
+  "rolId":1
+  
+}
+
+### GET - Obtener Todos
+GET http://localhost:3000/api-comite-x/plataforma_interna/usuario HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc2MTMzNCwiZXhwIjoxNzU0Nzc1NzM0fQ.LAEQGxeh-sUmNpV06dhyfrki14zRo3jZSudXg-M5fkA
+
+### GET - Obtener Por ID
+GET http://localhost:3000/api-comite-x/plataforma_interna/usuario/2 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc2MTMzNCwiZXhwIjoxNzU0Nzc1NzM0fQ.LAEQGxeh-sUmNpV06dhyfrki14zRo3jZSudXg-M5fkA
+
+### POST Update Rol
+PUT  http://localhost:3000/api-comite-x/plataforma_interna/usuario/2 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc2MTMzNCwiZXhwIjoxNzU0Nzc1NzM0fQ.LAEQGxeh-sUmNpV06dhyfrki14zRo3jZSudXg-M5fkA
+
+{
+  "nombre": "cayo",
+  "apellido": "Miranda",
+  "email": "cayo@gmail.cl",
+  "celular": "+5698787788",
+  "rut": "19.298.117-1",  
+  "password": "123456",
+  "estado": 1,
+  "rolId":1
+}
+
+### obtener usuarios paginados
+GET http://localhost:3000/api-comite-x/plataforma_interna/usuario/paginados?page=1&limit=10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc2MTMzNCwiZXhwIjoxNzU0Nzc1NzM0fQ.LAEQGxeh-sUmNpV06dhyfrki14zRo3jZSudXg-M5fkA
+Content-Type: application/json
+
+

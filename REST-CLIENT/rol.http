@@ -1,0 +1,32 @@
+### POST Actualización de Usuario
+POST  http://localhost:3000/api-comite-x/plataforma_interna/rol HTTP/1.1
+Content-Type: application/json
+
+{
+  "nombre": "Administrador",
+  "descripcion": "Rol maximo para administradores del sistema"
+}
+
+### GET - Obtener Todos
+GET http://localhost:3000/api-comite-x/plataforma_interna/rol HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI
+
+### GET - Obtener Por ID
+GET http://localhost:3000/api-comite-x/plataforma_interna/rol/1 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI
+
+### POST Update Rol
+PUT  http://localhost:3000/api-comite-x/plataforma_interna/1 HTTP/1.1
+Content-Type: application/json
+
+{
+  "nombre": "Administrador PRo",
+  "descripcion": "Rol maximo TOTAL para administradores del sistema"
+}
+
+### GET - Delete Rol
+DELETE  http://localhost:3000/api-servicio-tecnico/rol/3 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer TU_TOKEN_AQUI

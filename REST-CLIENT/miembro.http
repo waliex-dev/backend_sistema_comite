@@ -1,0 +1,61 @@
+### POST Actualización de Usuario
+POST  http://localhost:3000/api-comite-x/plataforma_interna/miembro HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc2MTMzNCwiZXhwIjoxNzU0Nzc1NzM0fQ.LAEQGxeh-sUmNpV06dhyfrki14zRo3jZSudXg-M5fkA
+
+{
+  "nombre": "Laura",
+  "apellido": "ponce",
+  "rut": "12.345.671-1",
+  "celular": "987654333",
+  "celular_emergencia": "912345655",
+  "email": "Laura@example.com",
+  "fecha_nacimiento": "1990-05-15",
+  "estado_civil": 1,
+  "cargas": 1,
+  "numero_cargas": 2,
+  "estado": 1,
+  "tipo": 0,
+  "password": "claveSegura123",
+  "sexo": 0,
+  "entidadId": 3
+}
+
+### GET - Obtener Todos por Entidad Paginados
+GET http://localhost:3000/api-comite-x/plataforma_interna/miembro/paginados/1 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc3ODY4OSwiZXhwIjoxNzU0NzkzMDg5fQ.UXL-3yeelbU_bAW4pGF7PB0wLMbi7jLUyoWU4Oe-F1o
+
+### GET - Obtener Todos por Entidad
+GET http://localhost:3000/api-comite-x/plataforma_interna/miembro/entidad/1 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc3ODY4OSwiZXhwIjoxNzU0NzkzMDg5fQ.UXL-3yeelbU_bAW4pGF7PB0wLMbi7jLUyoWU4Oe-F1o
+
+### GET - Obtener por Id
+GET http://localhost:3000/api-comite-x/plataforma_interna/miembro/1 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc3ODY4OSwiZXhwIjoxNzU0NzkzMDg5fQ.UXL-3yeelbU_bAW4pGF7PB0wLMbi7jLUyoWU4Oe-F1o
+
+
+### POST Update Miembro
+PUT  http://localhost:3000/api-comite-x/plataforma_interna/miembro/2 HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc3ODY4OSwiZXhwIjoxNzU0NzkzMDg5fQ.UXL-3yeelbU_bAW4pGF7PB0wLMbi7jLUyoWU4Oe-F1o
+
+{
+  "nombre": "Laura",
+  "apellido": "ponce",
+  "rut": "12.345.671-1",
+  "celular": "987654333",
+  "celular_emergencia": "912345655",
+  "correo": "Laura@example.com",
+  "fecha_nacimiento": "1990-05-15",
+  "estado_civil": 1,
+  "cargas": 1,
+  "numero_cargas": 2,
+  "estado": 1,
+  "tipo": 0,
+  "password": "claveSegura123",
+  "sexo": 0,
+  "entidadId": 1
+}
