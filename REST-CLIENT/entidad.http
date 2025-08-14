@@ -21,7 +21,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlI
 ### GET - Obtener Por ID
 GET http://localhost:3000/api-comite-x/plataforma_interna/entidad/1 HTTP/1.1
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDc2MTMzNCwiZXhwIjoxNzU0Nzc1NzM0fQ.LAEQGxeh-sUmNpV06dhyfrki14zRo3jZSudXg-M5fkA
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibm9tYnJlIjoiUm9iZXJ0IiwiYXBlbGxpZG8iOiJHSXphIiwicm9sSWQiOjEsImlhdCI6MTc1NDg1OTE2OSwiZXhwIjoxNzU0ODczNTY5fQ.Kg6HnkqVnDDurduHo0g8Jk5905xSWMwR0UIy9rd8G_A
 
 
 ### POST Update Rol

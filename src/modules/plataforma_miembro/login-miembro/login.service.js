@@ -31,7 +31,7 @@ exports.login = async (email, password) => {
 
   return {
     message: 'Login exitoso',
-    miembro: {
+    user: {
       id: miembro.id,
       nombre: miembro.nombre,
       apellido: miembro.apellido,

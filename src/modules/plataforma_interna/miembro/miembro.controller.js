@@ -1,5 +1,6 @@
 const miembroService = require('./miembro.service');
-
+const jwt = require('jsonwebtoken');
+const SECRET_LINK = process.env.LINK_SECRET || 'supersecreto';
 
 exports.create = async (req, res) => {
   try {
@@ -36,18 +37,127 @@ exports.remove = async (req, res) => {
   res.status(204).send();
 };
 
+// exports.findAllPaginados = async (req, res) => {
+//   console.log("entro paginado")
+//   const entidadId = parseInt(req.params.entidad_id)
+//   console.log(entidadId)
+//   try {
+//     const page = parseInt(req.query.page) || 1;
+//     const limit = parseInt(req.query.limit) || 10;
+
+//     const resultado = await miembroService.getMiembroPaginados(entidadId,page, limit);
+//     res.json(resultado);
+//   } catch (error) {
+//     console.error('Error al obtener miembros paginados:', error);
+//     res.status(500).json({ message: 'Error interno del servidor' });
+//   }
+// };
 exports.findAllPaginados = async (req, res) => {
-  console.log("entro paginado")
-  const entidadId = parseInt(req.params.entidad_id)
-  console.log(entidadId)
   try {
+    const entidadId = parseInt(req.params.entidad_id);
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 10;
+    const search = req.query.search || '';
 
-    const resultado = await miembroService.getUserPaginados(entidadId,page, limit);
+    const resultado = await miembroService.getMiembroPaginados(entidadId, page, limit, search);
     res.json(resultado);
   } catch (error) {
     console.error('Error al obtener miembros paginados:', error);
     res.status(500).json({ message: 'Error interno del servidor' });
+  }
+};
+
+//Generar enlace de invitación que caduque en 4 días para registrar miembro 
+
+exports.generarEnlaceRegistro = async (req, res) => {
+  try {
+    const entidadId = req.params.entidad_id;
+
+    console.log(entidadId)
+    if (!entidadId) {
+      return res.status(400).json({ message: 'Entidad ID requerido' });
+    }
+
+    // Token válido por 4 días
+    const token = jwt.sign({ entidadId }, SECRET_LINK, { expiresIn: '4d' });
+
+    //para generar link con el token (evaluar)
+    //const link = `${process.env.FRONTEND_URL}/registro-miembro/${token}`;
+    console.log(token);
+    res.json({ token });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Error al generar enlace' });
+  }
+};
+
+//Para registrar miembro desde el enlace de invitación
+
+exports.crearMiembroDesdeToken = async (req, res) => {
+  try {
+    const token = req.params.token;
+
+    // Decodificar token
+    const decoded = jwt.verify(token, SECRET_LINK);
+    const entidadId = decoded.entidadId;
+
+    // Tomar solo campos que vayas a permitir
+    const {
+      nombre,
+      apellido,
+      rut,
+      celular,
+      celular_emergencia,
+      email,
+      fecha_nacimiento,
+      estado_civil,
+      cargas,
+      numero_cargas,
+      estado,
+      tipo,
+      password,
+      sexo
+    } = req.body;
+
+    // Crear miembro en base a datos + entidadId del token
+    const nuevoMiembro = await miembroService.createMiembro({
+      nombre,
+      apellido,
+      rut,
+      celular,
+      celular_emergencia,
+      email,
+      fecha_nacimiento,
+      estado_civil,
+      cargas,
+      numero_cargas,
+      estado,
+      tipo,
+      password,
+      sexo,
+      entidadId
+    });
+
+    res.json(nuevoMiembro);
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ message: 'Token inválido o expirado' });
+  }
+};
+
+//validar token
+
+exports.validarTokenRegistro = (req, res) => {
+  try {
+    const token = req.params.token;
+    const decoded = jwt.verify(token, SECRET_LINK);
+    const entidadId = decoded.entidadId;
+
+    // Devuelve info para frontend
+    console.log(entidadId)
+    res.json({ entidadId });
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ message: 'Token inválido o expirado' });
   }
 };
